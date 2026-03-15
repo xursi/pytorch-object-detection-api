@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "7001:7001"
+    volumes:
+      # Mount the current directory (where main.py and detector.pth are located) into the container
+      # This is useful for development to reflect code changes without rebuilding the image.
+      # For production, you might copy files directly in Dockerfile and not use volumes.
+      - .:/app
+    environment:
+      # Set environment variables for FastAPI, if needed
+      # For example, to control the device if not auto-detected or to set debug mode
+      # DEVICE: "cuda" # Uncomment if you have GPU and want to force usage in container (requires NVIDIA container runtime setup)
+      PYTHONUNBUFFERED: 1
+    # Optional: For ARM-based macOS (M1/M2/M3 chips) you might need to specify platform.
+    # This is often handled automatically by Docker Desktop, but can be explicit if issues arise.
+    # platform: linux/arm64 # Uncomment for explicit ARM64 build on non-ARM hosts if needed.
+    restart: on-failure

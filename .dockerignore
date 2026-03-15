@@ -1,0 +1,19 @@
+.git
+.gitignore
+.env
+.venv
+__pycache__/
+*.pyc
+*.log
+*.sqlite3
+node_modules/
+npm-debug.log
+docker-compose.yml
+.dockerignore
+.DS_Store
+# Büyük veri setleri veya çıktı dosyaları (örneğin, model eğitiminde kullanılan veriler)
+# Bu örnekte, 'data' ve 'output' klasörleri yerel geliştirme için gereklidir ancak Docker imajına dahil edilmemelidir.
+data/
+output/
+# Model ağırlıkları (eğer Dockerfile'da açıkça kopyalanıyorsa hariç tutulabilir, ancak genellikle bu şekilde yönetmek daha güvenlidir)
+# detector.pth # Dockerfile'da açıkça kopyalandığı için burada hariç tutulmaz, aksi takdirde build sırasında bulunamayabilir.

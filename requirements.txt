@@ -1,0 +1,9 @@
+fastapi==0.110.0
+uvicorn==0.27.0
+torch==2.2.1
+torchvision==0.17.1
+pillow==10.2.0
+scikit-learn==1.4.1.post1
+numpy==1.26.4
+opencv-python==4.9.0.80 # If you plan to use OpenCV for any image operations not covered by Pillow
+tqdm==4.66.1
